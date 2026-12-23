@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Handa Bikes Showroom - Bike Servicing Bookings & Fleet Management",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev -p 8080",
     "build": "next build",
