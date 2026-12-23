@@ -2,44 +2,44 @@
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Vibrant Pink & Pastel Ambient Material 3 Palette */
-  --bg: #f8f9fc;
+  /* Indigo & Crimson Executive Showroom Theme */
+  --bg: #f4f5fb;
   --surface: #ffffff;
-  --surface-subtle: #f4f2f9;
-  --surface-hover: #ebe6f5;
-  --border: #e5e2ee;
-  --border-strong: #cbc6d8;
+  --surface-subtle: #f7f8fc;
+  --surface-hover: #eef0f9;
+  --border: #eaecf4;
+  --border-strong: #d5d9ea;
 
-  --ink: #1b1922;
-  --ink-secondary: #49454f;
-  --ink-muted: #6c6874;
+  --ink: #171a2b;
+  --ink-secondary: #474d66;
+  --ink-muted: #767d99;
 
-  --accent: #ff0066;
-  --accent-hover: #db0058;
-  --accent-soft: #ffe5ef;
-  --accent-border: #ffb3d1;
+  --accent: #312783;
+  --accent-hover: #251d69;
+  --accent-soft: #efeffb;
+  --accent-border: #c9c6f0;
 
-  --done-bg: #e6f7f0;
-  --done-ink: #0f766e;
-  --done-border: #99f6e4;
+  --done-bg: #e7f8ef;
+  --done-ink: #12804a;
+  --done-border: #bcecd2;
 
-  --progress-bg: #fef7e0;
-  --progress-ink: #b06000;
-  --progress-border: #fdd663;
+  --progress-bg: #eef2ff;
+  --progress-ink: #312783;
+  --progress-border: #c7d2fe;
 
-  --pending-bg: #eef0f6;
-  --pending-ink: #49454f;
-  --pending-border: #d0cddb;
+  --pending-bg: #fff3eb;
+  --pending-ink: #c2510a;
+  --pending-border: #fed7be;
 
-  --overdue-bg: #ffe8ef;
-  --overdue-ink: #c8004f;
-  --overdue-border: #ffc2d6;
+  --overdue-bg: #fdecef;
+  --overdue-ink: #d92344;
+  --overdue-border: #fbc5cf;
 
-  --plate-blue: #2563eb;
+  --plate-blue: #312783;
 
-  --shadow-sm: 0 1px 3px rgba(27, 25, 34, 0.06), 0 1px 2px rgba(27, 25, 34, 0.04);
-  --shadow-md: 0 4px 14px rgba(27, 25, 34, 0.08), 0 1px 3px rgba(27, 25, 34, 0.05);
-  --shadow-lg: 0 16px 36px rgba(27, 25, 34, 0.12), 0 4px 10px rgba(27, 25, 34, 0.06);
+  --shadow-sm: 0 2px 8px rgba(23, 26, 43, 0.035), 0 1px 2px rgba(23, 26, 43, 0.025);
+  --shadow-md: 0 6px 20px rgba(23, 26, 43, 0.06), 0 2px 6px rgba(23, 26, 43, 0.03);
+  --shadow-lg: 0 18px 40px rgba(23, 26, 43, 0.1), 0 4px 12px rgba(23, 26, 43, 0.04);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -59,9 +59,8 @@ body {
   min-height: 100%;
   background-color: var(--bg);
   background-image:
-    radial-gradient(at 92% 8%, rgba(255, 0, 102, 0.11) 0px, transparent 45%),
-    radial-gradient(at 8% 18%, rgba(167, 139, 250, 0.12) 0px, transparent 48%),
-    radial-gradient(at 88% 88%, rgba(45, 212, 191, 0.12) 0px, transparent 48%);
+    radial-gradient(at 90% 0%, rgba(49, 39, 131, 0.05) 0px, transparent 42%),
+    radial-gradient(at 10% 10%, rgba(227, 41, 77, 0.035) 0px, transparent 42%);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -864,16 +863,17 @@ textarea {
   flex-direction: column;
 }
 
-/* Clean Frosted Top App Bar */
+/* Clean Frosted Top App Bar with Indigo Brand Line */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .topbar-inner {
@@ -1152,13 +1152,10 @@ textarea {
 .kpi-card {
   text-align: left;
   padding: 18px 20px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 24px -16px rgba(15, 23, 42, 0.14);
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   transition:
     background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1169,23 +1166,36 @@ textarea {
 
 .kpi-card:hover {
   background: #ffffff;
-  border-color: rgba(255, 0, 102, 0.22);
-  box-shadow:
-    0 4px 12px rgba(15, 23, 42, 0.05),
-    0 16px 32px -16px rgba(15, 23, 42, 0.18);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
 .kpi-card.active {
-  background: linear-gradient(180deg, #fff5f8 0%, #ffffff 100%);
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px -12px rgba(255, 0, 102, 0.28);
+  background: linear-gradient(135deg, #312783 0%, #4338ca 100%);
+  border-color: #312783;
+  box-shadow: 0 10px 24px -10px rgba(49, 39, 131, 0.45);
 }
 
 .kpi-card.kpi-reminder.active {
-  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
-  border-color: var(--overdue-ink);
-  box-shadow: 0 8px 24px -12px rgba(225, 29, 72, 0.24);
+  background: linear-gradient(135deg, #e3294d 0%, #d92344 100%);
+  border-color: #d92344;
+  box-shadow: 0 10px 24px -10px rgba(227, 41, 77, 0.45);
+}
+
+.kpi-card.active .kpi-label,
+.kpi-card.active .kpi-value,
+.kpi-card.active .kpi-meta,
+.kpi-card.kpi-reminder.active .kpi-label,
+.kpi-card.kpi-reminder.active .kpi-value,
+.kpi-card.kpi-reminder.active .kpi-meta {
+  color: #ffffff;
+}
+
+.kpi-card.active .kpi-dot,
+.kpi-card.kpi-reminder.active .kpi-dot {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.24);
 }
 
 .kpi-label {
@@ -1253,22 +1263,17 @@ textarea {
 }
 
 .dashboard-card {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  border-radius: 18px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 12px 28px -18px rgba(15, 23, 42, 0.14);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
   padding: 22px;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .dashboard-card:hover {
-  border-color: rgba(15, 23, 42, 0.11);
-  box-shadow:
-    0 4px 12px rgba(15, 23, 42, 0.04),
-    0 18px 36px -18px rgba(15, 23, 42, 0.18);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .dashboard-card-head {
@@ -1648,12 +1653,10 @@ textarea {
 .queue-card {
   text-align: left;
   padding: 16px 18px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 24px -16px rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1666,11 +1669,9 @@ textarea {
 
 .queue-card:hover {
   background: #ffffff;
-  border-color: rgba(255, 0, 102, 0.28);
-  box-shadow:
-    0 6px 16px rgba(15, 23, 42, 0.06),
-    0 18px 34px -16px rgba(15, 23, 42, 0.18);
-  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .queue-card-top {
@@ -1715,12 +1716,10 @@ textarea {
 .activity-card {
   text-align: left;
   padding: 18px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 24px -16px rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1733,11 +1732,9 @@ textarea {
 
 .activity-card:hover {
   background: #ffffff;
-  border-color: rgba(255, 0, 102, 0.28);
-  box-shadow:
-    0 6px 16px rgba(15, 23, 42, 0.06),
-    0 18px 34px -16px rgba(15, 23, 42, 0.18);
-  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .activity-card-bike {
