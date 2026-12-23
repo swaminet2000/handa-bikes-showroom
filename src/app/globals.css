@@ -8,7 +8,7 @@
   --surface-subtle: #f7f8fc;
   --surface-hover: #eef0f9;
   --border: #eaecf4;
-  --border-strong: #d5d9ea;
+  --border-strong: #dde1ef;
 
   --ink: #171a2b;
   --ink-secondary: #474d66;
@@ -465,14 +465,14 @@ textarea {
   grid-template-columns: 1fr 1fr;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid #79747e;
+  border: 1px solid var(--border-strong);
   overflow: hidden;
   margin-bottom: 18px;
 }
 
 .login-tab {
   border: none;
-  border-right: 1px solid #79747e;
+  border-right: 1px solid var(--border);
   background: transparent;
   padding: 10px 14px;
   font-size: 0.88rem;
@@ -521,8 +521,8 @@ textarea {
 .md-input {
   width: 100%;
   padding: 14px 14px;
-  border-radius: 6px;
-  border: 1px solid #d4d3d5;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
   background: #ffffff;
   color: var(--ink);
   font-size: 0.93rem;
@@ -532,12 +532,12 @@ textarea {
 }
 
 .md-input:hover:not(:disabled):not(:focus) {
-  border-color: #1c1b1f;
+  border-color: var(--accent-border);
 }
 
 .md-input:focus {
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 3px rgba(49, 39, 131, 0.1);
 }
 
 .md-input:disabled {
@@ -1043,12 +1043,13 @@ textarea {
 .btn-secondary {
   background: #ffffff;
   color: var(--ink);
-  border-color: #79747e;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--surface-subtle);
-  border-color: var(--ink);
+  border-color: var(--accent-border);
 }
 
 .btn-danger-ghost {
@@ -1841,7 +1842,8 @@ textarea {
   align-items: center;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid #79747e;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   flex-wrap: wrap;
 }
@@ -1852,7 +1854,7 @@ textarea {
   gap: 6px;
   padding: 8px 14px;
   border: none;
-  border-right: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border);
   background: transparent;
   color: var(--ink-secondary);
   font-size: 0.82rem;
@@ -1965,7 +1967,7 @@ textarea {
   background: var(--surface);
   margin: 10px 14px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   animation: fadeIn 0.16s ease;
@@ -2644,8 +2646,8 @@ textarea {
 .form-textarea {
   width: 100%;
   padding: 11px 13px;
-  border-radius: 6px;
-  border: 1px solid #79747e;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
   background: #ffffff;
   color: var(--ink);
   font-size: 0.9rem;
@@ -2656,14 +2658,14 @@ textarea {
 .form-input:hover:not(:disabled):not(:focus),
 .form-select:hover:not(:disabled):not(:focus),
 .form-textarea:hover:not(:disabled):not(:focus) {
-  border-color: #1c1b1f;
+  border-color: var(--accent-border);
 }
 
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 3px rgba(49, 39, 131, 0.1);
 }
 
 .form-textarea {
@@ -2679,10 +2681,10 @@ textarea {
 
 .chip-option {
   padding: 6px 14px;
-  border-radius: 8px;
-  border: 1px solid #79747e;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
   background: #ffffff;
-  color: #49454f;
+  color: var(--ink-secondary);
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -2690,14 +2692,16 @@ textarea {
 }
 
 .chip-option:hover {
-  background: var(--surface-hover);
-  border-color: #1c1b1f;
+  background: var(--surface-subtle);
+  border-color: var(--accent-border);
 }
 
 .chip-option.selected {
   background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-hover);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
   font-weight: 600;
 }
 
