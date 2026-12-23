@@ -14,6 +14,7 @@ import {
   type UserRole,
 } from '@/lib/types';
 import { IconBell, IconBike, IconChevronRight, IconClock, IconTrash, IconCheck } from './Icons';
+import StatusPillSelect from './StatusPillSelect';
 
 interface BikeTableProps {
   bikes: BikeRecord[];
@@ -112,21 +113,13 @@ export default function BikeTable({
                 </td>
 
                 <td onClick={(e) => e.stopPropagation()}>
-                  {allowStatus ? (
-                    <select
-                      aria-label={`Service status for ${bike.registrationNumber}`}
-                      className={`status-select ${statusMeta.className}`}
-                      value={bike.serviceStatus}
-                      disabled={isBusy}
-                      onChange={(e) => onStatusChange(bike, e.target.value as ServiceStatus)}
-                    >
-                      <option value="pending">Pending</option>
-                      <option value="in_progress">In Progress</option>
-                      <option value="done">Done</option>
-                    </select>
-                  ) : (
-                    <span className={`status-pill ${statusMeta.className}`}>{statusMeta.label}</span>
-                  )}
+                  <StatusPillSelect
+                    ariaLabel={`Service status for ${bike.registrationNumber}`}
+                    value={bike.serviceStatus}
+                    editable={allowStatus}
+                    disabled={isBusy}
+                    onChange={(nextStatus) => onStatusChange(bike, nextStatus)}
+                  />
                 </td>
 
                 <td onClick={(e) => e.stopPropagation()}>

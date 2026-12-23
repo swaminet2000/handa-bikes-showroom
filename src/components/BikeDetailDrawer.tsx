@@ -21,6 +21,7 @@ import {
   type UserRole,
 } from '@/lib/types';
 import { getAuthHeader } from '@/lib/firebase-client';
+import StatusPillSelect from './StatusPillSelect';
 import {
   IconBell,
   IconCalendar,
@@ -256,20 +257,12 @@ export default function BikeDetailDrawer({
             <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
               Service Status:
             </span>
-            {allowStatus ? (
-              <select
-                aria-label="Update service status"
-                className={`status-select ${statusMeta.className}`}
-                value={bike.serviceStatus}
-                onChange={(e) => onStatusChange(bike, e.target.value as ServiceStatus)}
-              >
-                <option value="pending">Pending</option>
-                <option value="in_progress">In Progress</option>
-                <option value="done">Done</option>
-              </select>
-            ) : (
-              <span className={`status-pill ${statusMeta.className}`}>{statusMeta.label}</span>
-            )}
+            <StatusPillSelect
+              ariaLabel="Update service status"
+              value={bike.serviceStatus}
+              editable={allowStatus}
+              onChange={(nextStatus) => onStatusChange(bike, nextStatus)}
+            />
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
