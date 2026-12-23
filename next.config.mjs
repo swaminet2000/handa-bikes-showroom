@@ -6,6 +6,5 @@ const nextConfig = {
   },
 };
 
-// Test once again
 
 export default nextConfig;
