@@ -1,0 +1,10 @@
+.git/
+.gitignore
+.env*
+*.log
+.DS_Store
+.vscode/
+.idea/
+.next/cache/
+node_modules/.cache/
+.cache/

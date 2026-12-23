@@ -1,0 +1,89 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection /users/{userId}: uid (string, <=128), email (string, <=254), displayName (string, <=120),
+//   photoURL (string, <=500), role ('pending'|'mechanic'|'editor'|'manager'), createdAt (string, <=40), updatedAt (string, <=40).
+// - Collection /staffInvites/{inviteId}: email (string, <=254), role ('mechanic'|'editor'|'manager'),
+//   invitedByUid (string, <=128), createdAt (string, <=40). Server-only pre-approved staff allowlist.
+// - Collection /bikes/{bikeId}: id (string, <=128), registrationNumber (string, <=30), model (string, <=100),
+//   brand (string, <=60), variant (string, <=80), year (number), color (string, <=50),
+//   engineNumber (string, <=50), chassisNumber (string, <=50), odometerKm (number), fuelType ('Petrol'|'Electric'),
+//   ownerName (string, <=120), ownerPhone (string, <=25), ownerEmail (string, <=254), ownerAddress (string, <=300),
+//   purchaseDate/warrantyUntil/insuranceUntil/lastServiceDate/nextServiceDueDate (string, <=20),
+//   nextServiceDueKm (number), servicesNeeded (list of string), serviceStatus ('pending'|'in_progress'|'done'),
+//   assignedMechanicName (string, <=120), assignedMechanicUid (string, <=128), estimatedCost (number),
+//   reminderSent (bool), lastReminderAt (string, <=40), reminderNote (string, <=300),
+//   createdByUid (string, <=128), createdAt/updatedAt (string, <=40).
+// - Collection /serviceLogs/{logId}: id (string, <=128), bikeId (string, <=128), date (string, <=20),
+//   type ('purchase'|'service'|'repair'|'reminder'|'status_change'|'inspection'), title (string, <=160),
+//   description (string, <=1000), servicesPerformed (list of string), odometerKm (number), cost (number),
+//   status ('pending'|'in_progress'|'done'|'logged'), performedBy (string, <=120),
+//   performedByUid (string, <=128), createdAt (string, <=40).
+//
+// Access Matrix (All mutations are enforced server-side via Firebase Admin SDK API routes with strict RBAC):
+// - /users/{userId}: get: owner or showroom admin; list: showroom admin only; create/update/delete: server only.
+// - /staffInvites/{inviteId}: read/write: server only (denied to all clients).
+// - /bikes/{bikeId}: get/list: verified active showroom staff ('mechanic'|'editor'|'manager', email_verified == true)
+//   or showroom admin; 'pending' or uninvited users denied; create/update/delete: server only.
+// - /serviceLogs/{logId}: get/list: verified active showroom staff ('mechanic'|'editor'|'manager', email_verified == true)
+//   or showroom admin; 'pending' or uninvited users denied; create/update/delete: server only.
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isEmailVerified()
+        && request.auth.token.email.lower() == 'swaminet2000@gmail.com';
+    }
+
+    function isStaff() {
+      return isEmailVerified()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') in ['mechanic', 'editor', 'manager'];
+    }
+
+    // Staff profiles contain PII (email); restrict reads strictly to self or showroom admin.
+    // Writes happen strictly through verified backend API routes (preventing role escalation).
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Pre-approved staff invite allowlist is strictly server-only.
+    match /staffInvites/{inviteId} {
+      allow read, write: if false;
+    }
+
+    // Operational showroom fleet data read in real time by verified active staff only.
+    // 'pending' and uninvited accounts are explicitly denied.
+    match /bikes/{bikeId} {
+      allow get, list: if isStaff() || isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Chronological bike purchase, service, repair, and reminder history logs.
+    // Readable by verified active showroom staff only; written strictly by backend API routes.
+    match /serviceLogs/{logId} {
+      allow get, list: if isStaff() || isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

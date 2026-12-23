@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Showroom Staff Profile",
+      "description": "Authenticated staff member profile with RBAC role (pending, mechanic, editor, or manager).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID", "maxLength": 128 },
+        "email": { "type": "string", "description": "Google account email", "maxLength": 254 },
+        "displayName": { "type": "string", "description": "Staff full name", "maxLength": 120 },
+        "photoURL": { "type": "string", "description": "Profile avatar URL", "maxLength": 500 },
+        "role": { "type": "string", "description": "Assigned showroom role", "pattern": "^(pending|mechanic|editor|manager)$" },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "Showroom Staff Invitation",
+      "description": "Pre-approved staff invitation created by a Manager before first sign-in.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Invited Google account email (lowercase)", "maxLength": 254 },
+        "role": { "type": "string", "description": "Pre-assigned showroom role", "pattern": "^(mechanic|editor|manager)$" },
+        "invitedByUid": { "type": "string", "description": "Manager UID who created this invite", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 }
+      },
+      "required": ["email", "role", "invitedByUid", "createdAt"]
+    },
+    "BikeRecord": {
+      "title": "Bike Servicing Record",
+      "description": "Registered customer bike, owner contact details, service status, dates, and reminder state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Document ID", "maxLength": 128 },
+        "registrationNumber": { "type": "string", "description": "License plate number", "maxLength": 30, "pattern": "^[A-Z0-9 -]+$" },
+        "model": { "type": "string", "description": "Bike model name", "maxLength": 100 },
+        "brand": { "type": "string", "description": "Bike brand", "maxLength": 60 },
+        "variant": { "type": "string", "description": "Model variant or trim", "maxLength": 80 },
+        "year": { "type": "number", "description": "Manufacturing year" },
+        "color": { "type": "string", "description": "Body color", "maxLength": 50 },
+        "engineNumber": { "type": "string", "description": "Engine serial number", "maxLength": 50 },
+        "chassisNumber": { "type": "string", "description": "Chassis / VIN number", "maxLength": 50 },
+        "odometerKm": { "type": "number", "description": "Current odometer reading in km" },
+        "fuelType": { "type": "string", "description": "Powertrain type", "pattern": "^(Petrol|Electric)$" },
+        "ownerName": { "type": "string", "description": "Registered owner full name", "maxLength": 120 },
+        "ownerPhone": { "type": "string", "description": "Owner mobile phone number", "maxLength": 25 },
+        "ownerEmail": { "type": "string", "description": "Owner email address", "maxLength": 254 },
+        "ownerAddress": { "type": "string", "description": "Owner residential address", "maxLength": 300 },
+        "purchaseDate": { "type": "string", "description": "Original purchase date (YYYY-MM-DD)", "maxLength": 20 },
+        "warrantyUntil": { "type": "string", "description": "Warranty expiration date (YYYY-MM-DD)", "maxLength": 20 },
+        "insuranceUntil": { "type": "string", "description": "Insurance expiration date (YYYY-MM-DD)", "maxLength": 20 },
+        "lastServiceDate": { "type": "string", "description": "Last completed service date (YYYY-MM-DD or empty)", "maxLength": 20 },
+        "nextServiceDueDate": { "type": "string", "description": "Next scheduled service due date (YYYY-MM-DD)", "maxLength": 20 },
+        "nextServiceDueKm": { "type": "number", "description": "Odometer km at next scheduled service" },
+        "servicesNeeded": { "type": "array", "description": "List of requested or required service items", "items": { "type": "string" } },
+        "serviceStatus": { "type": "string", "description": "Current servicing workflow status", "pattern": "^(pending|in_progress|done)$" },
+        "assignedMechanicName": { "type": "string", "description": "Assigned mechanic name", "maxLength": 120 },
+        "assignedMechanicUid": { "type": "string", "description": "Assigned mechanic UID", "maxLength": 128 },
+        "estimatedCost": { "type": "number", "description": "Estimated service cost in INR" },
+        "reminderSent": { "type": "boolean", "description": "Whether service reminder was dispatched" },
+        "lastReminderAt": { "type": "string", "description": "ISO timestamp of most recent reminder", "maxLength": 40 },
+        "reminderNote": { "type": "string", "description": "Notes on reminder communication", "maxLength": 300 },
+        "createdByUid": { "type": "string", "description": "Manager UID who added this bike", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": [
+        "id",
+        "registrationNumber",
+        "model",
+        "ownerName",
+        "ownerPhone",
+        "purchaseDate",
+        "nextServiceDueDate",
+        "servicesNeeded",
+        "serviceStatus",
+        "reminderSent",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceLog": {
+      "title": "Bike History Entry",
+      "description": "Chronological timeline event for a bike (purchase, periodic service, repair, inspection, reminder, status change).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Document ID", "maxLength": 128 },
+        "bikeId": { "type": "string", "description": "Associated bike document ID", "maxLength": 128 },
+        "date": { "type": "string", "description": "Event date (YYYY-MM-DD)", "maxLength": 20 },
+        "type": { "type": "string", "description": "Event category", "pattern": "^(purchase|service|repair|reminder|status_change|inspection)$" },
+        "title": { "type": "string", "description": "Short event headline", "maxLength": 160 },
+        "description": { "type": "string", "description": "Detailed event description", "maxLength": 1000 },
+        "servicesPerformed": { "type": "array", "description": "Service line items completed", "items": { "type": "string" } },
+        "odometerKm": { "type": "number", "description": "Odometer reading at event time" },
+        "cost": { "type": "number", "description": "Event cost in INR" },
+        "status": { "type": "string", "description": "Event status", "pattern": "^(pending|in_progress|done|logged)$" },
+        "performedBy": { "type": "string", "description": "Staff display name", "maxLength": 120 },
+        "performedByUid": { "type": "string", "description": "Staff UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 }
+      },
+      "required": ["id", "bikeId", "date", "type", "title", "description", "status", "performedBy", "performedByUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Showroom staff accounts and roles. Server-written only."
+    },
+    "/staffInvites/{inviteId}": {
+      "schema": "StaffInvite",
+      "description": "Manager-created pre-approved staff invitations keyed by lowercase email. Server-only."
+    },
+    "/bikes/{bikeId}": {
+      "schema": "BikeRecord",
+      "description": "Customer bikes, owner info, service status, and reminders. Server-written only with strict RBAC."
+    },
+    "/serviceLogs/{logId}": {
+      "schema": "ServiceLog",
+      "description": "Full chronological service and purchase history for every bike. Server-written only."
+    }
+  }
+}
