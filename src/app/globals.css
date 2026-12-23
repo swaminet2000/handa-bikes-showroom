@@ -864,15 +864,16 @@ textarea {
   flex-direction: column;
 }
 
-/* Clean White Top App Bar */
+/* Clean Frosted Top App Bar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
 }
 
 .topbar-inner {
@@ -1147,40 +1148,51 @@ textarea {
   margin-bottom: 20px;
 }
 
-/* Material 3 Elevated / Filled Cards */
+/* Elevated Executive KPI Cards */
 .kpi-card {
   text-align: left;
   padding: 18px 20px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -16px rgba(15, 23, 42, 0.14);
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kpi-card:hover {
-  background: var(--surface-subtle);
-  box-shadow: var(--shadow-md);
+  background: #ffffff;
+  border-color: rgba(255, 0, 102, 0.22);
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.05),
+    0 16px 32px -16px rgba(15, 23, 42, 0.18);
+  transform: translateY(-2px);
 }
 
 .kpi-card.active {
-  background: var(--accent-soft);
+  background: linear-gradient(180deg, #fff5f8 0%, #ffffff 100%);
   border-color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 8px 24px -12px rgba(255, 0, 102, 0.28);
 }
 
 .kpi-card.kpi-reminder.active {
-  background: var(--overdue-bg);
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
   border-color: var(--overdue-ink);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 8px 24px -12px rgba(225, 29, 72, 0.24);
 }
 
 .kpi-label {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-muted);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1194,30 +1206,36 @@ textarea {
 
 .dot-all {
   background: var(--ink);
+  box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.08);
 }
 
 .dot-pending {
   background: #64748b;
+  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.14);
 }
 
 .dot-progress {
   background: #d97706;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.14);
 }
 
 .dot-done {
   background: #059669;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.14);
 }
 
 .dot-reminder {
   background: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14);
 }
 
 .kpi-value {
-  font-size: 1.75rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .kpi-meta {
@@ -1235,11 +1253,22 @@ textarea {
 }
 
 .dashboard-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 28px -18px rgba(15, 23, 42, 0.14);
+  padding: 22px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-card:hover {
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.04),
+    0 18px 36px -18px rgba(15, 23, 42, 0.18);
 }
 
 .dashboard-card-head {
@@ -1561,12 +1590,13 @@ textarea {
 }
 
 .health-stat {
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .health-stat-label {
@@ -1617,22 +1647,30 @@ textarea {
 
 .queue-card {
   text-align: left;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -16px rgba(15, 23, 42, 0.12);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+  gap: 7px;
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .queue-card:hover {
-  border-color: var(--accent-border);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  background: #ffffff;
+  border-color: rgba(255, 0, 102, 0.28);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.06),
+    0 18px 34px -16px rgba(15, 23, 42, 0.18);
+  transform: translateY(-3px);
 }
 
 .queue-card-top {
@@ -1676,22 +1714,30 @@ textarea {
 
 .activity-card {
   text-align: left;
-  padding: 16px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -16px rgba(15, 23, 42, 0.12);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .activity-card:hover {
-  border-color: var(--accent-border);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  background: #ffffff;
+  border-color: rgba(255, 0, 102, 0.28);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.06),
+    0 18px 34px -16px rgba(15, 23, 42, 0.18);
+  transform: translateY(-3px);
 }
 
 .activity-card-bike {
