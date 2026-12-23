@@ -219,7 +219,7 @@ textarea {
 .login-ambient {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
 }
@@ -406,7 +406,7 @@ textarea {
 
 .login-panel {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   max-width: 440px;
   display: flex;
