@@ -240,6 +240,31 @@ export default function LoginView({ onSignedIn, authError, setAuthError }: Login
 
   return (
     <main className="login-shell">
+      <div className="login-ambient" aria-hidden="true">
+        <span className="login-particle login-particle-1" />
+        <span className="login-particle login-particle-2" />
+        <span className="login-particle login-particle-3" />
+        <span className="login-particle login-particle-4" />
+        <span className="login-particle login-particle-5" />
+
+        <div className="login-float-badge login-float-tl">
+          <span className="login-live-dot" />
+          <span>Live Workshop Bay</span>
+        </div>
+        <div className="login-float-badge login-float-tr">
+          <span className="login-pink-dot" />
+          <span>Real-Time Job Cards</span>
+        </div>
+        <div className="login-float-badge login-float-bl">
+          <span className="login-amber-dot" />
+          <span>Service Due Reminders</span>
+        </div>
+        <div className="login-float-badge login-float-br">
+          <span className="login-cyan-dot" />
+          <span>Full Vehicle History</span>
+        </div>
+      </div>
+
       <section className="login-hero" aria-label="Handa Bikes Showroom">
         <img
           src="/images/showroom-hero.jpg"
