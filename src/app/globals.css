@@ -2254,24 +2254,13 @@ textarea {
 }
 
 .drawer-header {
-  padding: 20px 24px 18px;
-  background: linear-gradient(135deg, #1b144f 0%, #312783 58%, #4338ca 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px 24px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-}
-
-.drawer-header .icon-btn {
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-.drawer-header .icon-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.22);
 }
 
 .drawer-title-group {
@@ -2285,23 +2274,42 @@ textarea {
   font-size: 1.32rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .drawer-bike-sub {
   font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-muted);
 }
 
 .drawer-quickbar {
   padding: 12px 24px;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #1b144f 0%, #312783 58%, #4338ca 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.drawer-quickbar span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.drawer-quickbar .status-pill span {
+  color: inherit !important;
+}
+
+.drawer-quickbar .btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.drawer-quickbar .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 /* Material 3 Primary Tabs */
