@@ -2254,13 +2254,24 @@ textarea {
 }
 
 .drawer-header {
-  padding: 20px 24px 16px;
-  background: linear-gradient(180deg, rgba(49, 39, 131, 0.045) 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--border);
+  padding: 20px 24px 18px;
+  background: linear-gradient(135deg, #1b144f 0%, #312783 58%, #4338ca 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
+}
+
+.drawer-header .icon-btn {
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.drawer-header .icon-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .drawer-title-group {
@@ -2274,12 +2285,12 @@ textarea {
   font-size: 1.32rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .drawer-bike-sub {
   font-size: 0.84rem;
-  color: var(--ink-muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .drawer-quickbar {
