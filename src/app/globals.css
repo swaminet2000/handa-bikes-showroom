@@ -2293,23 +2293,31 @@ textarea {
   flex-wrap: wrap;
 }
 
-.drawer-quickbar span {
-  color: rgba(255, 255, 255, 0.88) !important;
-}
-
-.drawer-quickbar .status-pill span {
-  color: inherit !important;
+.drawer-quickbar > div:first-child > span {
+  color: rgba(255, 255, 255, 0.92) !important;
 }
 
 .drawer-quickbar .btn-secondary {
-  background: rgba(255, 255, 255, 0.14);
+  background: transparent;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 .drawer-quickbar .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+.drawer-quickbar .btn-danger {
+  background: transparent;
+  color: #ffd0d8;
+  border: 1px solid rgba(255, 180, 194, 0.6);
+}
+
+.drawer-quickbar .btn-danger:hover:not(:disabled) {
+  background: rgba(227, 41, 77, 0.24);
+  color: #ffffff;
+  border-color: #ff9fb0;
 }
 
 /* Material 3 Primary Tabs */
