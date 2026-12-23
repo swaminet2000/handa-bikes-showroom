@@ -13,6 +13,7 @@ import {
 import { auth } from '@/lib/firebase-client';
 import { type ActiveRole } from '@/lib/types';
 import { IconBrandMark, IconExternalLink, IconGoogle } from './Icons';
+import LoginMotionLayer from './LoginMotionLayer';
 
 interface LoginViewProps {
   onSignedIn: () => void;
@@ -240,6 +241,7 @@ export default function LoginView({ onSignedIn, authError, setAuthError }: Login
 
   return (
     <main className="login-shell">
+      <LoginMotionLayer />
       <div className="login-ambient" aria-hidden="true">
         <span className="login-particle login-particle-1" />
         <span className="login-particle login-particle-2" />

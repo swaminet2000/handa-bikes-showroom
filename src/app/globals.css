@@ -216,6 +216,13 @@ textarea {
   }
 }
 
+.login-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .login-ambient {
   position: absolute;
   inset: 0;
